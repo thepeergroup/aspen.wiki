@@ -1,6 +1,6 @@
 # Welcome to Aspen!
 
-- [Quickstart Guide][https://github.com/thepeergroup/aspen/wiki/Quickstart-Guide]
+Get up and running quickly with the [Quickstart Guide](https://github.com/thepeergroup/aspen/wiki/Quickstart-Guide).
 
 - Installation: To come
 - Parts of an Aspen file: To come
