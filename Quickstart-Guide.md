@@ -8,7 +8,7 @@ This guide assumes three things:
 - You have Ruby installed.
 - You have Docker or Neo4j installed.
 
-If one or more of these things isn't true, [get in touch](mailto:hello@peerinto.it), or go learn these things.
+If one or more of these things isn't true, [ask for help in Discussions](https://github.com/thepeergroup/aspen/discussions).
 
 ## Setup
 
@@ -81,7 +81,7 @@ To capture relationships like these that are more than just a simple connecting 
 
 A **custom grammar** is a small pattern-matching program that explains how to turn complex sentences into data.
 
-In `src/discourses/main.aspen` (the same file we were just working in), add this block:
+Create a file in `src/grammars` called `main.aspen`. Add this block of code:
 
 ```
 grammar:
@@ -95,8 +95,40 @@ grammar:
 
 This tells Aspen to interpret "Frank", "Toofer", and "Lutz" as names of Person nodes, and to run the Cypher in the `template:` section.
 
-If we wanted to be able to write a line like "A, B, and C are **video editors**", we can—but we'll leave that to the [Grammar][grammar] documentation page to go in depth.
+If we wanted to be able to write a line like "A, B, and C are **video editors**" by replacing "writers" with a matcher, we can—but we'll leave that to the [Grammar][grammar] documentation page to go in depth.
 
 [grammar]: https://github.com/thepeergroup/aspen/wiki/grammar
 
-## Pushing to a database
+## Building
+
+Now that we've written our narrative, our discourse, and our grammar, it's time to turn them into Cypher and put them in a Neo4j database.
+
+The Aspen command-line tool includes a `build` command that **transpiles** Aspen to other languages, much in the way Markdown transpiles to HTML. (This is different from compiling, which turns code into machine code. We still use "compile" to describe transpilation, though, since it's a more pleasant word to say.)
+
+From inside the `quickstart` folder, run `bundle exec ../bin/aspen build`. (We hope for a more elegant command someday.)
+
+Now, look inside the `build` folder. You should see a few files, one ending in `.cql`—this is the Cypher file. Open it up and you'll find the Cypher that came from our Aspen file. (Note how much longer the Cypher is, even for a small project like this! That's one major benefit of Aspen.)
+
+## Pushing to a Database
+
+Now that we have our Cypher file, it's time to push that to a database.
+
+Run `docker-compose up` from the `quickstart` folder. If, after a minute or two, a Neo4j database is booted up, our test has passed! We just wanted to make sure it booted. Press Cmd+C to quit.
+
+Then, run `docker-compose up -d` so that the database runs in the background.
+
+Run `bundle exec ../bin/aspen push`. This will replace all the data in the sandbox database we have running in Docker with the data from the freshly-transpiled Cypher.
+
+**Keep in mind never to use this tool with a production database—it deletes absolutely [everything](https://www.youtube.com/watch?v=74BzSTQCl_c).**
+
+Run `docker-compose down` when you're ready to shut down the sandbox database.
+
+## Keep Learning
+
+Nice work! High five! 💥 🙏🏼 💥 
+
+You just learned the basics of Aspen.
+
+To keep learning, go back to the [Wiki homepage](https://github.com/thepeergroup/aspen/wiki/).
+
+If you have a question, need help, etc., pop over to the [Discussions](https://github.com/thepeergroup/aspen/discussions) tab and ask away!
