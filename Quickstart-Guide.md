@@ -26,7 +26,7 @@ Open this folder using your code editor. Here's a quick rundown of everything yo
 - `db` (you may or may not have this folder) contains the [bind mounts](https://docs.docker.com/storage/bind-mounts/) that support a Dockerized instance of Neo4j. Someday we'll replace these with [volumes](https://docs.docker.com/storage/volumes/).
 - `src` contains all of your Aspen files—including narratives, discourses, and grammars—and non-Aspen data files, like spreadsheets. We'll get into what each of those are later.
 
-[installation]: https://github.com/thepeergroup/aspen/wiki/installation
+[installation]: https://github.com/thepeergroup/aspen/wiki/Installation
 
 ## Writing our data
 
