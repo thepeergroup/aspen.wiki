@@ -1,6 +1,6 @@
 # Welcome to Aspen!
 
-- Quickstart Guide: To come
+- [Quickstart Guide][https://github.com/thepeergroup/aspen/wiki/Quickstart-Guide]
 
 - Installation: To come
 - Parts of an Aspen file: To come
