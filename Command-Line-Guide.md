@@ -1,17 +1,15 @@
-# Command-Line Interface
-
 To do.
 
 Provide additional context about `bundle install` and paths.
 
-## New project
+### New project
 
 To do.
 
-## Building a project
+### Building a project
 
 To do.
 
-## Pushing data to Neo4j
+### Pushing data to Neo4j
 
 To do.
