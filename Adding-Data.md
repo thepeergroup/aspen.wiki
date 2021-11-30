@@ -1,5 +1,3 @@
-## Add data to an Aspen project.
-
 You can add any kind of data to an Aspen project, so long as you can write enough Ruby to convert non-Aspen data to Aspen.
 
 ## Locally Stored Data
@@ -56,3 +54,45 @@ This `bin/convert` script gets run every time you run `aspen build`.
 
 ## Remote Resources
 
+You can also add remote resources from Airtable. (Google Sheets support is not yet ready.)
+
+To add a remote resource, put the following block in `manifest.yml` (in the project root folder).
+
+Let's imagine the Airtable looks like the CSV above, but we only want the Origin, Verb, and Target columns.
+
+```yml
+attached:
+  -
+    name:   30 Rock Data      # This is just the display name, it doesn't have to line up with the actual Airtable.
+    source: airtable
+    app_id: appNxxxxxxxxNxxxN # When viewing your Airtable, this is the part of the URL that comes after airtable.com
+    table:  Tracy Jordan      # The name of the table in Airtable
+    columns:                  # List the columns you want to download.
+      - Origin
+      - Verb
+      - Target
+```
+
+During the build process, this Airtable will be downloaded into a CSV file in `src` based off the display name, so in this case it would be `src/30_rock_data.csv`.
+
+If you don't want the resource to download every time you run `aspen build` (to save build time and/or network data), you can set a cache time. In `manifest.yml`, add this line towards the bottom and all the way to the left (not part of the `attached` block):
+
+```yml
+cache_seconds: 300
+```
+
+Now, any remote resources will only download if it's been more than 300 seconds (5 minutes) since the last download.
+
+You then have to write a script in `bin/convert` to take this file and turn it into Aspen. For example:
+
+```ruby
+Aspen.convert.csv('src/data.csv').to_aspen do |csv_file, aspen_file|
+  csv_file.each do |row|
+    aspen_file << [
+      Aspen.node(row['Origin']),
+      Aspen.edge(row['Verb'].downcase),
+      Aspen.node(row['Target']),
+    ].join(" ")
+  end
+end
+```
