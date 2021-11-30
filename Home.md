@@ -12,7 +12,7 @@ Welcome to Aspen!
 
 - [Installation](https://github.com/thepeergroup/aspen/wiki/Installation)
 - Parts of an Aspen project
-- Parts of an Aspen file: To come
+- [Parts of an Aspen file](https://github.com/thepeergroup/aspen/wiki/Parts-of-an-Aspen-file)
   - Writing a Narrative: To come
   - Writing a [Discourse](https://github.com/thepeergroup/aspen/wiki/Discourse)
   - Writing a [Grammar](https://github.com/thepeergroup/aspen/wiki/Grammar)
