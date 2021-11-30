@@ -73,7 +73,7 @@ attached:
       - Target
 ```
 
-During the build process, this Airtable will be downloaded into a CSV file in `src` based off the display name, so in this case it would be `src/30_rock_data.csv`.
+During the build process, this Airtable will be downloaded into a CSV file in `src` based off the display name, so in this case it would be `src/30_rock_data.csv`. Only the columns listed in the `columns` key will be included in the CSV.
 
 If you don't want the resource to download every time you run `aspen build` (to save build time and/or network data), you can set a cache time. In `manifest.yml`, add this line towards the bottom and all the way to the left (not part of the `attached` block):
 
