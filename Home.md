@@ -18,6 +18,6 @@ Welcome to Aspen!
   - Writing a [Grammar](https://github.com/thepeergroup/aspen/wiki/Grammar)
 - [Adding Data](https://github.com/thepeergroup/aspen/wiki/Adding-Data) from other sources and in different formats
 - [Command Line Guide](https://github.com/thepeergroup/aspen/wiki/Command-Line-Guide)
-- Design Philosophy: To come
+- [Background and Design Philosophy](https://github.com/thepeergroup/aspen/wiki/Background)
 
 [Help improve this documentation.](https://github.com/beechnut/aspen/issues/1)
