@@ -6,7 +6,7 @@ I use `bundle exec bin/aspen {command}` from the Aspen root folder, and once I c
 
 To generate a new Aspen project:
 
-```
+```sh
 aspen new {project_name}
 ```
 
@@ -14,13 +14,13 @@ This will set up a folder with the files you need to start building an Aspen pro
 
 If you already have a Neo4j database you want to use, use the `--database-url` option to point to that database: 
 
-```
+```sh
 aspen new {project_name} --database-url {URL to Neo4j database}
 ```
 
 By default, `new` generates a Docker Compose file with a sandbox Neo4j database. To skip generating this file, use the `--no-docker` option.
 
-```
+```sh
 aspen new {project_name} --no-docker
 ```
 
@@ -28,13 +28,13 @@ aspen new {project_name} --no-docker
 
 To build your Aspen project, from inside the project folder, run:
 
-```
+```sh
 aspen build
 ```
 
 If you're outputting to Cypher, Aspen uses batching by default to speed up the database query. To ensure that batching is turned off, use the --no-batch option:
 
-```
+```sh
 aspen build --no-batch
 ```
 
@@ -53,7 +53,7 @@ The build process does the following steps every time:
 
 To push the latest Cypher build to a Neo4j database, run:
 
-```
+```sh
 aspen push
 ```
 
