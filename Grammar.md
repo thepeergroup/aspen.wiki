@@ -22,7 +22,7 @@ You may already be seeing some issues with this, like:
 - What currency is that? We can assume it's USD from context, but it's not self-evident.
 - It takes two lines to express a single concept, which is counter to [Aspen's goal of producing data efficiently][designphilosophy].
 
-[designphilosophy]: https://github.com/thepeergroup/aspen/wiki/Design-Philosophy
+[designphilosophy]: https://github.com/thepeergroup/aspen/wiki/Background#design-philosophy
 
 To solve all of these issues, we can define custom grammars.
 
