@@ -125,9 +125,7 @@ Run `docker-compose down` when you're ready to shut down the sandbox database.
 
 ## Keep Learning
 
-Nice work! High five! 💥 🙏🏼 💥 
-
-You just learned the basics of Aspen.
+You just learned the basics of Aspen! Nice work! High five! 💥 🙏🏼 💥 
 
 To keep learning, go back to the [Wiki homepage](https://github.com/thepeergroup/aspen/wiki/).
 
