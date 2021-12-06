@@ -109,7 +109,7 @@ Now that we've written our narrative, our discourse, and our grammar, it's time 
 
 The Aspen command-line tool includes a `build` command that **transpiles** Aspen to other languages, much in the way Markdown transpiles to HTML. (This is different from compiling, which turns code into machine code. We still use "compile" to describe transpilation, though, since it's a more pleasant word to say.)
 
-From inside the `quickstart` folder, run `bundle exec ../bin/aspen build`. (We hope for a more elegant command someday.)
+From inside the `quickstart` folder, run `aspen build`.
 
 Now, look inside the `build` folder. You should see a few files, one ending in `.cql`—this is the Cypher file. Open it up and you'll find the Cypher that came from our Aspen file. (Note how much longer the Cypher is, even for a small project like this! That's one major benefit of Aspen.)
 
@@ -121,7 +121,7 @@ Run `docker-compose up` from the `quickstart` folder. If, after a minute or two,
 
 Then, run `docker-compose up -d` so that the database runs in the background.
 
-Run `bundle exec ../bin/aspen push`. This will replace all the data in the sandbox database we have running in Docker with the data from the freshly-transpiled Cypher.
+Run `aspen push`. This will replace all the data in the sandbox database we have running in Docker with the data from the freshly-transpiled Cypher.
 
 **Keep in mind never to use this tool with a production database—it deletes absolutely [everything](https://www.youtube.com/watch?v=74BzSTQCl_c).**
 
