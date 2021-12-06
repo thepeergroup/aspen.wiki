@@ -1,4 +1,4 @@
-**Documentation**
+#### Documentation
 
 - [Installation](https://github.com/thepeergroup/aspen/wiki/Installation)
 - Parts of an Aspen project
@@ -9,3 +9,6 @@
 - [Adding Data](https://github.com/thepeergroup/aspen/wiki/Adding-Data) from other sources and in different formats
 - [Command Line Guide](https://github.com/thepeergroup/aspen/wiki/Command-Line-Guide)
 - Design Philosophy: To come
+
+
+[**Quickstart Guide**](https://github.com/thepeergroup/aspen/wiki/Quickstart-Guide)
