@@ -1,7 +1,3 @@
-At the moment, installation doesn't let Aspen act as a system-wide command-line tool. This documentation will show commands like `aspen new` and `aspen build`. You may have to alter the specific command by using `bundle install` and/or pointing directly to the Aspen executable in `bin/aspen`.
-
-I use `bundle exec bin/aspen {command}` from the Aspen root folder, and once I create a project and `cd` into the project folder, I use `bundle exec ../bin/aspen {command}` to point back up to the same executable while remaining in the project context.
-
 ### New project
 
 To generate a new Aspen project:
