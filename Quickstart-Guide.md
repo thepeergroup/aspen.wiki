@@ -5,14 +5,18 @@ In this guide, we'll go from zero to compiling a complex Aspen file.
 This guide assumes three things:
 
 - You know how to use the command line effectively.
-- You have Ruby installed.
-- You have Docker or Neo4j installed.
+- You have Ruby, Rubygems, and Bundler installed. (Test by running `ruby -v`, `gem -v`, `bundler -v`).
+- You have Docker Compose (test `docker-compose -v`) or Neo4j Desktop installed. 
 
 If one or more of these things isn't true, [ask for help in Discussions](https://github.com/thepeergroup/aspen/discussions).
 
 ## Setup
 
-First, [install Aspen][installation]. This is the only step where you'll have to refer to another page.
+First, install Aspen by running:
+
+```
+$ gem install aspen-cli
+```
 
 Once Aspen is installed, run `aspen new quickstart`. This will create a bunch of files in a folder called `quickstart/`. You could name replace "quickstart" with anything you want—whatever word comes after `aspen new` is the project name.
 
