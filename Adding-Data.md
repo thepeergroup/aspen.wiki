@@ -2,7 +2,7 @@ You can add any kind of data to an Aspen project, so long as you can write enoug
 
 ## Locally Stored Data
 
-Locally stored data is any data that lives on your computer. The section **Remote Resources** will go over data stored on the internet.
+Locally stored data is any data that lives on your computer. The section [Remote Resources](#remote-resources) will go over data stored on the internet.
 
 You can add data directly by storing it in the `src` folder. Data must be easily read by a Ruby program, ideally in CSV format. If you have a more complex spreadsheet (like an Excel file), export the data to CSV.
 
