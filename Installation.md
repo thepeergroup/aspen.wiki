@@ -11,8 +11,18 @@ The following are needed to install Aspen:
 
 #### Installation
 
-1. Clone this repository by running `git clone https://github.com/beechnut/aspen.git` in your terminal window.
-2. Navigate to the cloned repository by running `cd aspen`.
-3. Run `bundle install` to install Aspen's dependencies.
+Run
+
+```
+$ gem install aspen-cli
+```
+
+This will make the `aspen` executable available. Make sure it worked by running:
+
+```
+$ aspen --version
+```
+
+You should get a number like "0.X.X".
 
 If you want to contribute, to set up your own fork, first fork the repository, then run `git clone https://github.com/YOUR_USERNAME_HERE/aspen.git`
