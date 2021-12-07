@@ -1,4 +1,4 @@
-In this guide, we'll go from zero to compiling a complex Aspen file.
+In this guide, we'll go from zero Aspen experience to a graph database populated with data!
 
 ### Assumptions
 
