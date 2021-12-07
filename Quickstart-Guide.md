@@ -53,6 +53,13 @@ Create a new file in `src` called `main.aspen`. In it, include this content:
 (Jack) [mentors] (Liz).
 (Tracy) [is friends with] (Kenneth).
 Lutz, Toofer, and Frank are writers.
+
+(Liz) [supervises]:
+  - Frank
+  - Toofer
+  - Lutz
+
+(Jack) [is not the boss of] (Kenneth).
 ```
 
 In Aspen, this is called a **narrative**. Simply put, narratives describe the information we want to turn into graph data.
@@ -101,14 +108,16 @@ Create a file in `src/grammars` called `main.aspen`. Add this block of code:
 
 ```
 grammar:
-  match:
-    - (Person a), (Person b), and (Person c) are writers.
-  template:
-    {{{a}}}-[:HAS_ROLE]->(:Role { type: "Writer" })<-[:HAS_ROLE]-{{{b}}}
-    {{{c}}}-[:HAS_ROLE]->(:Role { type: "Writer" })
+  -
+    match:
+      - (Person a), (Person b), and (Person c) are writers.
+    template: |
+      (writer:Role { type: "Writer" })
+      {{{a}}}-[:HAS_ROLE]->(writer)<-[:HAS_ROLE]-{{{b}}}
+      {{{c}}}-[:HAS_ROLE]->(writer)
 ```
 
-This tells Aspen to interpret "Frank", "Toofer", and "Lutz" as names of Person nodes, and to run the Cypher in the `template:` section. Note how we reduce the number of statements by making both `a` and `b` point to the same Cypher node. Custom grammars let you write much more complex relationships than is possible in vanilla Aspen.
+This tells Aspen to interpret "Frank", "Toofer", and "Lutz" as names of Person nodes, and to run the Cypher in the `template:` section. Custom grammars let you write much more complex relationships than is possible in vanilla Aspen.
 
 If we wanted to be able to write a line like "A, B, and C are **video editors**" by replacing "writers" with a matcher, we can—but we'll leave that to the [Grammar][grammar] documentation page to go in depth.
 
