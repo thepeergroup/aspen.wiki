@@ -169,7 +169,7 @@ From the `quickstart` folder, run:
 $ docker-compose up
 ```
 
-If, after a minute or two, a Neo4j database is booted up, our test has passed! We just wanted to make sure it booted. Press Cmd+C to quit.
+If, after a minute or two, a Neo4j database is booted up, our test has passed! We just wanted to make sure it booted. Press Ctrl+C to shut down the database for now.
 
 Then, to run the database in the background, run:
 
