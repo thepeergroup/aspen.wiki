@@ -18,11 +18,21 @@ First, install Aspen by running:
 $ gem install aspen-cli
 ```
 
-Once Aspen is installed, run `aspen new quickstart`. This will create a bunch of files in a folder called `quickstart/`. (You could replace "quickstart" with anything you want—whatever word comes after `aspen new` is the project name, but we recommend using "quickstart" for simplicity here.)
+Once Aspen is installed, run: 
 
-Move into the folder by running `cd quickstart`.
+```
+$ aspen new quickstart
+```
 
-Open this folder using your code editor. Here's a quick rundown of everything you're seeing.
+(You could replace "quickstart" with anything you want—whatever word comes after `aspen new` is the project name, but we recommend using "quickstart" for simplicity when doing this tutorial.)
+
+This command creates a bunch of files in a folder called `quickstart/`. Move into the folder by running 
+
+```
+cd quickstart
+```
+
+Open this folder with your code editor. Here's a quick rundown of everything you're seeing.
 
 - `bin` holds the executable files. Inside `bin` is a `convert` script, which, if necessary, helps you convert non-Aspen files like spreadsheets into Aspen
 - `build` holds the latest "build" of your project. Every time you run `aspen build`, this project will hold the transpiled files generated from your Aspen code (like Cypher, GEXF, JSON, etc.)
