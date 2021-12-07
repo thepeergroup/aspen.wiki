@@ -5,7 +5,7 @@ In this guide, we'll go from zero Aspen experience to a graph database populated
 | Assumption                                          | Test                                                                                             | Solution                                                                                                                      |
 |-----------------------------------------------------|--------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------|
 | You are familiar with the command line.             |                                                                                                  | Follow parts 1-2 of the [18F Terminal Guide](https://18f.gsa.gov/2015/03/03/how-to-use-github-and-the-terminal-a-guide/)          |
-| You have Ruby and Bundler installed.                | `$ ruby -v && bundle -v`                                                                         | [Install Ruby](https://www.ruby-lang.org/en/documentation/installation/). When Ruby is installed, run `$ gem install bundler` |
+| You have Ruby (>= 2.6) and Bundler (>= 2.1) installed.                | `$ ruby -v && bundle -v`                                                                         | [Install Ruby](https://www.ruby-lang.org/en/documentation/installation/). When Ruby is installed, run `$ gem install bundler` |
 | You have Docker Compose or Neo4j Desktop installed. | `$ docker-compose -v` for Docker Compose. Neo4j Desktop will appear in your Applications folder. | [Install Docker](https://docs.docker.com/get-docker/) or [Install Neo4j Desktop](https://neo4j.com/docs/desktop-manual/current/installation/)                                                                                                                              |
 
 If you need help after searching and using [Stack Overflow](https://stackoverflow.com/), [ask for help in Discussions](https://github.com/thepeergroup/aspen/discussions).
@@ -66,7 +66,7 @@ In Aspen, this is called a **narrative**. Simply put, narratives describe the in
 
 Inspired by Cypher, the "vanilla" Aspen syntax has entities (people, things, ideas) wrapped in `()` parentheses, while connecting words are wrapped in `[]` square brackets.
 
-Notice that the last line doesn't have parentheses or brackets. This line is special, and we'll come back to this when we cover **Grammars**.
+Notice that the entire fourth line, doesn't have parentheses or brackets. This line is special, and we'll come back to this when we cover **Grammars**. In certain cases, like in this example, list items also don't need parentheses.
 
 ### Discourse
 
