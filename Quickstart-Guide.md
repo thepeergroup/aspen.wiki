@@ -6,7 +6,7 @@ In this guide, we'll go from zero Aspen experience to a graph database populated
 |-----------------------------------------------------|--------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------|
 | You are familiar with the command line.             |                                                                                                  | Follow parts 1-2 of the [18F Terminal Guide](https://18f.gsa.gov/2015/03/03/how-to-use-github-and-the-terminal-a-guide/)          |
 | You have Ruby (>= 2.6) and Bundler (>= 2.1) installed.                | `$ ruby -v && bundle -v`                                                                         | [Install Ruby](https://www.ruby-lang.org/en/documentation/installation/). When Ruby is installed, run `$ gem install bundler` |
-| You have Docker Compose or Neo4j Desktop installed. | `$ docker-compose -v` for Docker Compose. Neo4j Desktop will appear in your Applications folder. | [Install Docker](https://docs.docker.com/get-docker/) or [Install Neo4j Desktop](https://neo4j.com/docs/desktop-manual/current/installation/)                                                                                                                              |
+| You have Docker or Neo4j Desktop installed. | For Docker, make sure the Docker application is running, then `$ docker-compose -v`. For Neo4j Desktop, just have the application running. | [Install Docker](https://docs.docker.com/get-docker/) or [Install Neo4j Desktop](https://neo4j.com/docs/desktop-manual/current/installation/)                                                                                                                              |
 
 If you need help after searching and using [Stack Overflow](https://stackoverflow.com/), [ask for help in Discussions](https://github.com/thepeergroup/aspen/discussions).
 
@@ -17,6 +17,16 @@ First, install Aspen by running:
 ```
 $ gem install aspen-cli
 ```
+
+If you get an error related to permissions, you can try running:
+
+```
+$ gem install aspen-cli --user-install
+```
+
+([Source](https://stackoverflow.com/a/58878367))
+
+If this doesn't work, you may need to install a Ruby using [Homebrew](https://www.ruby-lang.org/en/documentation/installation/#homebrew), [asdf](https://www.ruby-lang.org/en/documentation/installation/#asdf-vm), or [another Ruby manager](https://www.ruby-lang.org/en/documentation/installation/#package-management-systems).
 
 Once Aspen is installed, run: 
 
@@ -143,6 +153,10 @@ Note how much longer the Cypher is, even for a small project like this! That's o
 
 Now that we have our Cypher file, it's time to push that to a database.
 
+### With Docker Compose
+
+First, make sure the Docker application is running.
+
 From the `quickstart` folder, run:
 
 ```
@@ -157,19 +171,41 @@ Then, to run the database in the background, run:
 $ docker-compose up -d
 ```
 
-Wait a minute for the database to boot. Test it by visiting localhost:7474.
+Wait a minute for the database to boot. Test it by visiting http://localhost:7474/browser.
 
-Once you get a Neo4j browser page, run 
+Make sure to connect to the database with username "neo4j" and password "pass". Then skip to the section **[Push the Data](#push-the-data)**.
+
+### With Neo4j Desktop
+
+Open the Neo4j Desktop application, then click "+ Add Database". Set the name to "Aspen Playground", the password to "pass", and the version to 3.5.17. Click the Start Database button.
+
+If the "Conflicts occurred" window pops up, note the numbers next to "http". It will show something like:
+
+> - http: 7474 -> 11007 (this number may be different)
+
+In the `quickstart/` folder, go to `config/db.yml`. In the line starting with `url`, replace `7474` with the second number. In this example, that's `11007`. So, your `config/db.yml` should now look like:
+
+```yaml
+url: http://neo4j:pass@localhost:11007/
+```
+
+Save the file, and in Neo4j Desktop, click "Fix configuration" to continue.
+
+### Push the Data
+
+To push the built data to the database, run:
 
 ```
 $ aspen push
 ```
 
+If you get an error that mentions `Faraday`, that probably means your database isn't running or you're pointing to the wrong URL in `quickstart/config/db.yml`.
+
 This will replace all the data in the sandbox database we have running in Docker with the data from the freshly-transpiled Cypher.
 
 **Keep in mind never to use this tool with a production database—it deletes absolutely everything.**
 
-In the Neo4j browser, run this to see all of your data:
+In the Neo4j browser, run this in the prompt at the top of the window to see all of your data:
 
 ```
 MATCH (n) RETURN n
