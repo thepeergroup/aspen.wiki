@@ -2,13 +2,13 @@ In this guide, we'll go from zero to compiling a complex Aspen file.
 
 ### Assumptions
 
-This guide assumes three things:
+| Assumption                                          | Test                                                                                             | Solution                                                                                                                      |
+|-----------------------------------------------------|--------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------|
+| You are familiar with the command line.             |                                                                                                  | Follow parts 1-2 of the [18F Terminal Guide](https://18f.gsa.gov/2015/03/03/how-to-use-github-and-the-terminal-a-guide/)          |
+| You have Ruby and Bundler installed.                | `$ ruby -v && bundle -v`                                                                         | [Install Ruby](https://www.ruby-lang.org/en/documentation/installation/). When Ruby is installed, run `$ gem install bundler` |
+| You have Docker Compose or Neo4j Desktop installed. | `$ docker-compose -v` for Docker Compose. Neo4j Desktop will appear in your Applications folder. | [Install Docker](https://docs.docker.com/get-docker/) or [Install Neo4j Desktop](https://neo4j.com/docs/desktop-manual/current/installation/)                                                                                                                              |
 
-- You know how to use the command line effectively.
-- You have Ruby, Rubygems, and Bundler installed. (Test by running `ruby -v`, `gem -v`, `bundler -v`).
-- You have Docker Compose (test `docker-compose -v`) or Neo4j Desktop installed. 
-
-If one or more of these things isn't true, [ask for help in Discussions](https://github.com/thepeergroup/aspen/discussions).
+If you need help after searching and using [Stack Overflow](https://stackoverflow.com/), [ask for help in Discussions](https://github.com/thepeergroup/aspen/discussions).
 
 ## Setup
 
@@ -18,7 +18,7 @@ First, install Aspen by running:
 $ gem install aspen-cli
 ```
 
-Once Aspen is installed, run `aspen new quickstart`. This will create a bunch of files in a folder called `quickstart/`. You could name replace "quickstart" with anything you want—whatever word comes after `aspen new` is the project name.
+Once Aspen is installed, run `aspen new quickstart`. This will create a bunch of files in a folder called `quickstart/`. (You could replace "quickstart" with anything you want—whatever word comes after `aspen new` is the project name, but we recommend using "quickstart" for simplicity here.)
 
 Move into the folder by running `cd quickstart`.
 
@@ -49,7 +49,7 @@ In Aspen, this is called a **narrative**. Simply put, narratives describe the in
 
 Inspired by Cypher, the "vanilla" Aspen syntax has entities (people, things, ideas) wrapped in `()` parentheses, while connecting words are wrapped in `[]` square brackets.
 
-Notice that the last line doesn't have parentheses or brackets. This line is special, and we'll come back to this in the section called **Grammars**.
+Notice that the last line doesn't have parentheses or brackets. This line is special, and we'll come back to this when we cover **Grammars**.
 
 ### Discourse
 
@@ -79,7 +79,9 @@ We can assume that since Tracy is friends with Kenneth, Kenneth is also friends 
 
 The last line in the narrative doesn't have the "vanilla" Aspen syntax of (Subject) [relationship] (Object).
 
-> Lutz, Toofer, and Frank are writers.
+```
+Lutz, Toofer, and Frank are writers.
+```
 
 To capture relationships like these that are more than just a simple connecting relationship, we have to write what Aspen calls a "Custom Grammar".
 
@@ -92,12 +94,11 @@ grammar:
   match:
     - (Person a), (Person b), and (Person c) are writers.
   template:
-    {{{a}}}-[:HAS_ROLE]->(:Role { type: "Writer" })
-    {{{b}}}-[:HAS_ROLE]->(:Role { type: "Writer" })
+    {{{a}}}-[:HAS_ROLE]->(:Role { type: "Writer" })<-[:HAS_ROLE]-{{{b}}}
     {{{c}}}-[:HAS_ROLE]->(:Role { type: "Writer" })
 ```
 
-This tells Aspen to interpret "Frank", "Toofer", and "Lutz" as names of Person nodes, and to run the Cypher in the `template:` section.
+This tells Aspen to interpret "Frank", "Toofer", and "Lutz" as names of Person nodes, and to run the Cypher in the `template:` section. Note how we reduce the number of statements by making both `a` and `b` point to the same Cypher node. Custom grammars let you write much more complex relationships than is possible in vanilla Aspen.
 
 If we wanted to be able to write a line like "A, B, and C are **video editors**" by replacing "writers" with a matcher, we can—but we'll leave that to the [Grammar][grammar] documentation page to go in depth.
 
@@ -107,23 +108,57 @@ If we wanted to be able to write a line like "A, B, and C are **video editors**"
 
 Now that we've written our narrative, our discourse, and our grammar, it's time to turn them into Cypher and put them in a Neo4j database.
 
-The Aspen command-line tool includes a `build` command that **transpiles** Aspen to other languages, much in the way Markdown transpiles to HTML. (This is different from compiling, which turns code into machine code. We still use "compile" to describe transpilation, though, since it's a more pleasant word to say.)
+The Aspen command-line tool includes a `build` command that **transpiles** Aspen to other languages, much in the way Markdown transpiles to HTML. (This is technically different from compiling, but we use "compile" and "transpile" interchangeably throughout the documentation.)
 
-From inside the `quickstart` folder, run `aspen build`.
+From inside the `quickstart` folder, run:
 
-Now, look inside the `build` folder. You should see a few files, one ending in `.cql`—this is the Cypher file. Open it up and you'll find the Cypher that came from our Aspen file. (Note how much longer the Cypher is, even for a small project like this! That's one major benefit of Aspen.)
+```
+$ aspen build
+```
+
+Now, look inside the `build` folder. You should see a few files, one ending in `.cql`—this is the Cypher file. Open it up and you'll find the Cypher that came from our Aspen file.
+
+Note how much longer the Cypher is, even for a small project like this! That's one major benefit of Aspen.
 
 ## Pushing to a Database
 
 Now that we have our Cypher file, it's time to push that to a database.
 
-Run `docker-compose up` from the `quickstart` folder. If, after a minute or two, a Neo4j database is booted up, our test has passed! We just wanted to make sure it booted. Press Cmd+C to quit.
+From the `quickstart` folder, run:
 
-Then, run `docker-compose up -d` so that the database runs in the background.
+```
+$ docker-compose up
+```
 
-Run `aspen push`. This will replace all the data in the sandbox database we have running in Docker with the data from the freshly-transpiled Cypher.
+If, after a minute or two, a Neo4j database is booted up, our test has passed! We just wanted to make sure it booted. Press Cmd+C to quit.
 
-**Keep in mind never to use this tool with a production database—it deletes absolutely [everything](https://www.youtube.com/watch?v=74BzSTQCl_c).**
+Then, to run the database in the background, run:
+
+```
+$ docker-compose up -d
+```
+
+Wait a minute for the database to boot. Test it by visiting localhost:7474.
+
+Once you get a Neo4j browser page, run 
+
+```
+$ aspen push
+```
+
+This will replace all the data in the sandbox database we have running in Docker with the data from the freshly-transpiled Cypher.
+
+**Keep in mind never to use this tool with a production database—it deletes absolutely everything.**
+
+In the Neo4j browser, run this to see all of your data:
+
+```
+MATCH (n) RETURN n
+```
+
+You should see data that looks like this:
+
+TODO IMAGE
 
 Run `docker-compose down` when you're ready to shut down the sandbox database.
 
