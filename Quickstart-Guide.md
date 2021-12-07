@@ -177,7 +177,7 @@ MATCH (n) RETURN n
 
 You should see data that looks like this:
 
-TODO IMAGE
+<img width="659" alt="Screen Shot 2021-12-07 at 9 18 20 AM" src="https://user-images.githubusercontent.com/1887182/145045914-fc7f1fbb-d872-42f9-ace1-1c58c695d542.png">
 
 Run `docker-compose down` when you're ready to shut down the sandbox database.
 
