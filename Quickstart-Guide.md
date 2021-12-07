@@ -24,6 +24,12 @@ If you get an error related to permissions, you can try running:
 $ gem install aspen-cli --user-install
 ```
 
+Then add to your path:
+
+```
+export PATH=$PATH:/Users/{your username here}/.gem/ruby/{version, e.g. 2.6.0}/bin
+```
+
 ([Source](https://stackoverflow.com/a/58878367))
 
 If this doesn't work, you may need to install a Ruby using [Homebrew](https://www.ruby-lang.org/en/documentation/installation/#homebrew), [asdf](https://www.ruby-lang.org/en/documentation/installation/#asdf-vm), or [another Ruby manager](https://www.ruby-lang.org/en/documentation/installation/#package-management-systems).
