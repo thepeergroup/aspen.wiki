@@ -14,19 +14,19 @@ If you need help after searching and using [Stack Overflow](https://stackoverflo
 
 First, install Aspen by running:
 
-```
-$ gem install aspen-cli
+```sh
+gem install aspen-cli
 ```
 
 If you get an error related to permissions, you can try running:
 
-```
-$ gem install aspen-cli --user-install
+```sh
+gem install aspen-cli --user-install
 ```
 
 Then add to your path:
 
-```
+```sh
 export PATH=$PATH:/Users/{your username here}/.gem/ruby/{version, e.g. 2.6.0}/bin
 ```
 
@@ -36,15 +36,15 @@ If this doesn't work, you may need to install a Ruby using [Homebrew](https://ww
 
 Once Aspen is installed, run: 
 
-```
-$ aspen new quickstart
+```sh
+aspen new quickstart
 ```
 
 (You could replace "quickstart" with anything you want—whatever word comes after `aspen new` is the project name, but we recommend using "quickstart" for simplicity when doing this tutorial.)
 
 This command creates a bunch of files in a folder called `quickstart/`. Move into the folder by running 
 
-```
+```sh
 cd quickstart
 ```
 
@@ -122,7 +122,7 @@ A **custom grammar** is a small pattern-matching program that explains how to tu
 
 Create a file in `src/grammars` called `main.aspen`. Add this block of code:
 
-```
+```yaml
 grammar:
   -
     match:
@@ -147,8 +147,8 @@ The Aspen command-line tool includes a `build` command that **transpiles** Aspen
 
 From inside the `quickstart` folder, run:
 
-```
-$ aspen build
+```sh
+aspen build
 ```
 
 Now, look inside the `build` folder. You should see a few files, one ending in `.cql`—this is the Cypher file. Open it up and you'll find the Cypher that came from our Aspen file.
@@ -165,16 +165,16 @@ First, make sure the Docker application is running.
 
 From the `quickstart` folder, run:
 
-```
-$ docker-compose up
+```sh
+docker-compose up
 ```
 
 If, after a minute or two, a Neo4j database is booted up, our test has passed! We just wanted to make sure it booted. Press Ctrl+C to shut down the database for now.
 
 Then, to run the database in the background, run:
 
-```
-$ docker-compose up -d
+```sh
+docker-compose up -d
 ```
 
 Wait a minute for the database to boot. Test it by visiting http://localhost:7474/browser.
@@ -201,8 +201,8 @@ Save the file, and in Neo4j Desktop, click "Fix configuration" to continue.
 
 To push the built data to the database, run:
 
-```
-$ aspen push
+```sh
+aspen push
 ```
 
 If you get an error that mentions `Faraday`, that probably means your database isn't running or you're pointing to the wrong URL in `quickstart/config/db.yml`.
@@ -213,7 +213,7 @@ This will replace all the data in the sandbox database we have running in Docker
 
 In the Neo4j browser, run this in the prompt at the top of the window to see all of your data:
 
-```
+```cypher
 MATCH (n) RETURN n
 ```
 
