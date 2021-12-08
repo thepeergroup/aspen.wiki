@@ -159,6 +159,9 @@ Note how much longer the Cypher is, even for a small project like this! That's o
 
 Now that we have our Cypher file, it's time to push that to a database.
 
+If you're using Docker, follow along with the section [With Docker Compose](#with-docker-compose). \
+If you're using Neo4j Desktop, follow along with the section [With Neo4j Desktop](#with-neo4j-desktop).
+
 ### With Docker Compose
 
 First, make sure the Docker application is running.
@@ -177,7 +180,7 @@ Then, to run the database in the background, run:
 docker-compose up -d
 ```
 
-Wait a minute for the database to boot. Test it by visiting http://localhost:7474/browser.
+Wait a minute for the database to boot, refreshing http://localhost:7474/browser.
 
 Make sure to connect to the database with username "neo4j" and password "pass". Then skip to the section **[Push the Data](#push-the-data)**.
 
